@@ -1,0 +1,3 @@
+# 6587 stud axle seating
+
+For the local LDraw 6587.dat with shaft from -30 to +28 LDU and flange from +28 to +30, use +28 along local X for the seating face. A centered placement through three 20 LDU beams can bury the flange by 2 LDU. Compare the transformed seat with the outside face on both sides. Check the local library variant and actual keying before adjusting. Applies to a 32271 end hole in the geometry regression.

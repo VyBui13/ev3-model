@@ -1,0 +1,19 @@
+# EV3
+
+For original models from descriptions or teaching goals use ev3-design and _bmad/workflows/build.md. Apply ev3-education for lessons and ev3-mechanics for feasibility and saved geometry. A design brief and authored step plan replace the conversion source. For faithful reproductions use the conversion route below.
+
+Write project files in concise English. Reply in the user's language. Use lowercase hyphenated IDs. Sources: instruction-input/<id>/. Reports: _bmad-output/<id>/ (trials in work/). Verified model: models/<id>/<id>.io.
+
+Read only relevant .agents/skills/ev3-*/SKILL.md files. Use ev3-prompt for shorthand or prompt drafting, ev3-resume for continuation or reuse. For scoped requests stop at the requested deliverable. Track phase, evidence, decisions and next action in status.md for ongoing work.
+
+Conversions follow ev3-qa/references/conversion.md. Preserve source geometry and step order. Prefer reusable submodels. Repair proven reconstruction errors only. Run ev3-analyst then ev3-parts. Show the table, resolve unknowns and obtain explicit model-specific approval for extras beyond one 45544 kit. Continue with ev3-pm, ev3-architect and ev3-builder. Small edits may combine planning in spec.md.
+
+Before editing any existing .io or finalizing, follow [version rules](tools/versions.md). Never overwrite the canonical file without explicit final selection. Reviews are read-only for models.
+
+Apply ev3-budget first. Below 40% remaining tokens defer Instruction Maker and deliver the model trial only. Never start ev3-instruction until all parts pass geometry QA for this revision. Require instruction-qa.md for full delivery. Apply _bmad/definition-of-done.md for every release. Only explicit model-only scope excludes pages. Run ev3-qa and ev3-handoff for builds, edits and reviews. Report page-specific risks. Retest affected dependencies and verify the full saved build and export before release.
+
+For multi-stage work use ev3-orchestrator and _bmad/workflows/build.md. Route uncertain mappings to ev3-research, reproducible defects to ev3-debug and verified lessons to ev3-memory. Apply _bmad/quality-gates.md before release. Team handoffs follow _bmad/project-context.md.
+
+For new EV3 Large Motors follow _bmad/knowledge/large-motor.md. Use one independent case-and-hub submodel per motor and count it once.
+
+For paired assemblies, build the first side as a complete submodel before placing it in the parent. Copy and mirror its counterpart. Never leave one side flat. Apply the paired structure gate even in model-only mode.
