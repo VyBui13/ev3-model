@@ -3,7 +3,7 @@ name: ev3-qa
 description: Verify EV3 Studio steps, geometry, submodels and inventory.
 ---
 
-Read references/conversion.md. Independently inspect the reopened trial and exported instructions. Run the CSV and duplicate checks when available. Review collisions, connections, gear travel and all linked or mirrored instances. In qa.md give evidence, reproduction steps and pass/fail/unverified per requirement. Report physical limitations. Return defects for repair and recheck before release.
+Read references/conversion.md. Independently inspect the reopened trial and physical step sequence. For requested instruction checks use ev3-instruction in read-only mode. Run the CSV and duplicate checks when available. Review collisions, connections, gear travel and all linked or mirrored instances. In qa.md give evidence, reproduction steps and pass/fail/unverified per requirement. Report physical limitations. Return defects for repair and recheck before release.
 
 Follow AGENTS.md for revisions and release checks.
 
@@ -11,6 +11,8 @@ Run the paired structure gate in references/conversion.md for each pair identifi
 
 For new EV3 Large Motors follow _bmad/knowledge/large-motor.md. Use one independent case-and-hub submodel per motor and count it once.
 
-Before Instruction Maker apply ev3-budget. Defer pages below 40% remaining or while any part has unresolved interference, invalid alignment or unverified clearance. Record geometry evidence against the current file hash in qa.md.
+Record geometry evidence against the current hash. Flag page-only findings separately from physical defects. Require page QA only for explicit full delivery.
 
-Use ev3-mechanics for clearance and movement. For release follow _bmad/definition-of-done.md. A successful script cannot certify Studio geometry or exported pages.
+Use ev3-mechanics for clearance and movement. For release follow _bmad/definition-of-done.md. A successful script cannot certify Studio geometry or page readability.
+
+Rebuild the expected result from the approved source before reading implementation claims. Reopen the exact file and test the most likely counterexample. For Advanced work distinguish independent review from self-review. Cite the revision, check, outcome and remaining uncertainty. Recheck after the last save.

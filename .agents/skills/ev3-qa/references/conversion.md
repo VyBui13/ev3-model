@@ -10,7 +10,7 @@ Use one [45544 kit](45544.pdf) ([LEGO inventory](https://assets.education.lego.c
 
 - Preserve source subassemblies. Prefer named submodels for claws, paired arms, wheels and repeating modules. Choose a stable local origin at the mounting joint. Keep final mounting pins in the parent when installed there.
 - Build and check one side first. Use linked copies for identical geometry with identical internal steps. Rotate or translate a copy if sufficient. For a true mirror, copy, unlink before independent edits, then mirror about the documented symmetry plane. Name variants claw-L and claw-R. Check each against its own source view. Preserve intentional asymmetry, axle stops, pin direction, motor ports and cable routing. Never invent a reflected physical part.
-- Verify child steps, parent attachment, printed counts and callouts after export. Keep separately printed builds separate even if identical. Count every physical instance.
+- Verify child steps and parent attachment after reopening the .io. Check printed counts and callouts only for requested page work. Keep separately printed builds separate even if identical. Count every physical instance.
 - [Studio linked copies](https://studiohelp.bricklink.com/hc/en-us/articles/7124823329815-Linked-submodels)
 
 ## Paired structure gate
@@ -29,7 +29,7 @@ Use one [45544 kit](45544.pdf) ([LEGO inventory](https://assets.education.lego.c
 1. Save a known-good checkpoint. After each complex placement, attachment, mirror or linked edit, inspect the child and assembled parent with Studio Collision enabled. Check insertion paths, pivot travel and gear clearance through the source range. Inspect from multiple angles. Distinguish valid pin engagement from solid penetration. [Studio Collision](https://studiohelp.bricklink.com/hc/en-us/articles/5412820155927-Collision) can miss or misreport contacts.
 2. Trace each suspect pair to the first divergent step. Compare source views and mating holes against the actual part, parent transform, axis, depth and hinge angle. Check for duplicate placements. If the evidence uniquely establishes a reconstruction error, automatically restore that placement or remove a proven extra instance. Correct the parent transform if the entire child is displaced. Edit a shared definition only for a shared error.
 3. Never nudge for clearance, scale, trim, swap parts, change holes, hide collisions or reorder steps to force a fit. If uncertain or the same conflict persists, roll back the failed fix, keep the last valid state and report the exact scope, step, parts and missing evidence. Continue independent work.
-4. Record before/after poses and source evidence in qa.md. Recheck affected steps, every linked copy, mirrored partner, parent, downstream motion and final export. No unresolved overlaps may pass.
+4. Record before/after poses and source evidence in qa.md. Recheck affected steps, every linked copy, mirrored partner, parent, downstream motion and step order. No unresolved overlaps may pass.
 
 ## Evidence in _bmad-output/<id>/
 
@@ -48,6 +48,6 @@ Run from .agents/skills/ev3-qa/scripts/ with actual file paths
 
 Use approved.csv if applicable. If script execution is unavailable, report this and perform equivalent checks where possible. The first script flags repeated part IDs at matching world poses in model.ldr, ignoring color. It cannot detect partial overlaps. The second compares normalized rows and quantities. Neither proves physical fit.
 
-Reopen the trial in Studio, inspect Step Editor and export through Instruction Maker. Compare every view, part tray, arrow, connection, callout and cumulative assembly against the original. Verify the final mechanism. Repair from the earliest discrepancy. Keep trials unverified until the source, geometry and export checks pass.
+Reopen the trial in Studio and inspect Step Editor. Compare every saved step and cumulative assembly against the source. Verify the final mechanism. Keep trials unverified until source and geometry checks pass. Only for requested page review or explicit full delivery, check saved views, part trays, arrows and callouts with ev3-instruction.
 
 Follow AGENTS.md for revisions and release checks.

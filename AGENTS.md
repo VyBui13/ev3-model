@@ -1,5 +1,7 @@
 # EV3
 
+Select execution depth automatically. Quick for scoped advice, counts, status and isolated minor edits. Standard for conversions, reviews, routine builds and releases. Advanced for new designs, remodels, motion, coupled changes or recurring faults. Follow [_bmad/workflows/execution.md](_bmad/workflows/execution.md) for multi-stage work, tool and skill changes or uncertain routing. Depth never changes permissions, scope or required checks.
+
 Use ev3-substitute for joint diagnosis and function-preserving part alternatives within one 45544 kit. Give advice only unless a specific change is authorized.
 
 Use ev3-remix for intentional upgrades or variants based on an existing guide or .io. Keep suggestions read-only. Preserve the baseline and verify approved changes.
@@ -14,10 +16,12 @@ Conversions follow ev3-qa/references/conversion.md. Preserve source geometry and
 
 Before editing any existing .io or finalizing, follow [version rules](tools/versions.md). Never overwrite the canonical file without explicit final selection. Reviews are read-only for models.
 
-Apply ev3-budget first. Below 40% remaining tokens defer Instruction Maker and deliver the model trial only. Never start ev3-instruction until all parts pass geometry QA for this revision. Require instruction-qa.md for full delivery. Apply _bmad/definition-of-done.md for every release. Only explicit model-only scope excludes pages. Run ev3-qa and ev3-handoff for builds, edits and reviews. Report page-specific risks. Retest affected dependencies and verify the full saved build and export before release.
+BMAD builds deliver the .io model by default. Preserve existing Instruction Maker data. Never create, edit or initialize pages automatically. Use ev3-instruction for requested audits or explicitly requested page edits. Audits are read-only. A missing page or visual cue does not block model release. Physical assembly defects still block release. Apply ev3-budget and require geometry QA before page edits. Run ev3-qa and ev3-handoff for builds, edits and reviews. Retest dependencies. Follow _bmad/definition-of-done.md. Export only on explicit user request, including for QA.
 
 For multi-stage work use ev3-orchestrator and _bmad/workflows/build.md. Route uncertain mappings to ev3-research, reproducible defects to ev3-debug and verified lessons to ev3-memory. Apply _bmad/quality-gates.md before release. Team handoffs follow _bmad/project-context.md.
 
 For new EV3 Large Motors follow _bmad/knowledge/large-motor.md. Use one independent case-and-hub submodel per motor and count it once.
 
 For paired assemblies, build the first side as a complete submodel before placing it in the parent. Copy and mirror its counterpart. Never leave one side flat. Apply the paired structure gate even in model-only mode.
+
+For revision cleanup follow tools/versions.md. After cleanup or promotion verify the retained file and pending drafts on disk before reporting completion.

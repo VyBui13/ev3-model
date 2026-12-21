@@ -7,6 +7,10 @@ Read _bmad/workflows/build.md and the current gate only. Resolve the ID, source,
 
 If a gate fails, continue independent checks and route only affected work back. Never invent approvals or promote a partial build. Keep spare approval, design change and final selection distinct. At delivery give the actual file, unresolved risks and next decision. After sign-off use ev3-memory for verified reusable findings.
 
-Before Instruction Maker apply ev3-budget. Defer pages below 40% remaining or while any part has unresolved interference, invalid alignment or unverified clearance. Record geometry evidence against the current file hash in qa.md.
+BMAD builds deliver the .io model by default. Preserve existing Instruction Maker data. Never create, edit or initialize pages automatically. Use ev3-instruction for requested audits or explicitly requested page edits. Audits are read-only. A missing page or visual cue does not block model release. Physical assembly defects still block release.
 
-Route function-preserving joint substitutions through ev3-substitute. Route intentional changes to an existing design through ev3-remix. Route original ideas through ev3-design. Apply _bmad/definition-of-done.md before promotion. Never infer model-only selection from a budget deferral.
+Route function-preserving joint substitutions through ev3-substitute. Route intentional changes to an existing design through ev3-remix. Route original ideas through ev3-design. Apply _bmad/definition-of-done.md before promotion. Budget deferral cannot downgrade an explicitly requested full delivery.
+
+Apply _bmad/workflows/execution.md at intake and on risk changes. Reuse the current plan. Assign independent checks on the same revision when useful and keep a single editor. Verify reviewer findings before applying changes.
+
+For finalization or explicit revision cleanup follow tools/versions.md. Verify the retained hash, pending list and actual draft files before reporting completion. Report the selected file, removed count and remaining drafts. Keep cleanup separate from release approval.
