@@ -19,4 +19,4 @@ For an inventory-only request stop after reporting. Otherwise proceed if covered
 
 Use generated inventory.csv for QA only when the report is ready. It contains kit plus approved extras. For an approved design change rerun with approved.csv as the optional last argument and preserve the original comparison. After building compare actual.csv with approved demand and limits. Reopen shortages if quantities change.
 
-For new EV3 Large Motors follow _bmad/knowledge/large-motor.md. Use one independent case-and-hub submodel per motor and count it once.
+Follow _bmad/knowledge/large-motor.md for motors and wheels. Default to Studio 95658.dat. Use the custom pair only for an explicit request to rotate or index the round output hub. Use BrickLink 56908c04 (C=86) for wheels.

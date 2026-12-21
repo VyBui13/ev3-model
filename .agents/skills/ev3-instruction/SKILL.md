@@ -45,6 +45,6 @@ Record page, scope, step, access result, required and shown guide IDs, view chan
 
 Follow AGENTS.md for revisions and release checks.
 
-For new EV3 Large Motors follow _bmad/knowledge/large-motor.md. Use one independent case-and-hub submodel per motor and count it once.
+Follow _bmad/knowledge/large-motor.md for motors and wheels. Default to Studio 95658.dat. Use the custom pair only for an explicit request to rotate or index the round output hub. Use BrickLink 56908c04 (C=86) for wheels.
 
 Defer requested edits below 40% remaining context or with unresolved clearance. An audit never authorizes fixes.

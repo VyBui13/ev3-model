@@ -20,7 +20,7 @@ BMAD builds deliver the .io model by default. Preserve existing Instruction Make
 
 For multi-stage work use ev3-orchestrator and _bmad/workflows/build.md. Route uncertain mappings to ev3-research, reproducible defects to ev3-debug and verified lessons to ev3-memory. Apply _bmad/quality-gates.md before release. Team handoffs follow _bmad/project-context.md.
 
-For new EV3 Large Motors follow _bmad/knowledge/large-motor.md. Use one independent case-and-hub submodel per motor and count it once.
+Follow _bmad/knowledge/large-motor.md for motors and wheels. Default to Studio 95658.dat. Use the custom pair only for an explicit request to rotate or index the round output hub. Use BrickLink 56908c04 (C=86) for wheels.
 
 For paired assemblies, build the first side as a complete submodel before placing it in the parent. Copy and mirror its counterpart. Never leave one side flat. Apply the paired structure gate even in model-only mode.
 

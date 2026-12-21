@@ -9,6 +9,6 @@ Follow AGENTS.md for revisions and release checks.
 
 Build the complete first limb inside its own child from its first part. Validate it, then copy and mirror using the paired structure gate. A motor or foot submodel alone does not group a limb. Keep both siblings intact through saving and reopening.
 
-For new EV3 Large Motors follow _bmad/knowledge/large-motor.md. Use one independent case-and-hub submodel per motor and count it once.
+Follow _bmad/knowledge/large-motor.md for motors and wheels. Default to Studio 95658.dat. Use the custom pair only for an explicit request to rotate or index the round output hub. Use BrickLink 56908c04 (C=86) for wheels.
 
 Before each risky join, identify a failing condition and test the insertion path on both sides. Compare saved placements with the plan. A clear end pose alone cannot prove accessibility.

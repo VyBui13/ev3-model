@@ -9,7 +9,7 @@ Follow AGENTS.md for revisions and release checks.
 
 Run the paired structure gate in references/conversion.md for each pair identified from the source. Fail a flat first side, partial grouping, empty placeholder or missing counterpart. Recheck on the reopened file even when pages are deferred.
 
-For new EV3 Large Motors follow _bmad/knowledge/large-motor.md. Use one independent case-and-hub submodel per motor and count it once.
+Follow _bmad/knowledge/large-motor.md for motors and wheels. Default to Studio 95658.dat. Use the custom pair only for an explicit request to rotate or index the round output hub. Use BrickLink 56908c04 (C=86) for wheels.
 
 Record geometry evidence against the current hash. Flag page-only findings separately from physical defects. Require page QA only for explicit full delivery.
 

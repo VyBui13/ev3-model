@@ -102,7 +102,11 @@ The demo checks four steps and the arc ratio of a temporary five-part arm. The r
 
 ### Team and maintenance
 
-Use one working copy per contributor and one editor per model. Follow [team practice](_bmad/project-context.md), [build workflow](_bmad/workflows/build.md), [change control](_bmad/workflows/change.md) and [quality gates](_bmad/quality-gates.md). For new large motors use one independent [case-and-hub submodel](_bmad/knowledge/large-motor.md) per motor and count it once.
+Use one working copy per contributor and one editor per model. Follow [team practice](_bmad/project-context.md), [build workflow](_bmad/workflows/build.md), [change control](_bmad/workflows/change.md) and [quality gates](_bmad/quality-gates.md).
+
+## Motors and wheels
+
+Use the standard EV3 Large Motor (95658) by default. Ask for an independently rotatable round hub to use the two-part motor. Use [56908c04 in Light Bluish Gray](https://www.bricklink.com/v2/catalog/catalogitem.page?P=56908c04&C=86) for wheels. See [Studio mapping and inventory](_bmad/knowledge/large-motor.md).
 
 Run tests after changes. The optional starter package excludes models, source documents, approvals, working reports and revision history. Review shared files and distribution permissions for the [45544 inventory](.agents/skills/ev3-qa/references/45544.pdf) and third-party assets before sharing.
 

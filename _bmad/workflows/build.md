@@ -2,6 +2,8 @@
 
 Apply [execution modes](execution.md) within these phases. Use independent read-only checks when useful. Keep one editor and one current status record.
 
+Follow _bmad/knowledge/large-motor.md for motors and wheels. Default to Studio 95658.dat. Use the custom pair only for an explicit request to rotate or index the round output hub. Use BrickLink 56908c04 (C=86) for wheels.
+
 For original designs use ev3-design in place of steps 2 and 3. Apply ev3-education for lessons, ev3-pm for testable requirements, ev3-architect and ev3-mechanics for the mechanism and submodels. Map authored steps to requirements and run ev3-parts. Apply the same readiness check, then continue at step 4. Compare against the design plan and documented revisions.
 
 1. Intake. Capture goal, ID, source and exact scope. Check existing work using ev3-resume. Start from templates/status.md. For an existing .io follow tools/versions.md before editing.
