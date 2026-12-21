@@ -1,51 +1,91 @@
-# EV3 model workshop
+﻿# EV3 Model Workshop
 
-A BMAD-inspired workflow for BrickLink Studio 2.0 and LEGO Education EV3 45544. Includes 18 project skills and local utilities. The workflow guides an AI agent. It does not automate every Studio action.
+**LEGO Education EV3 45544** · **BrickLink Studio 2.0** · **20 AI skills**
 
-## Start with an idea
+Open this repository in Codex and describe what you need in your language. The examples below are chat prompts. Replace the example model name with your own.
 
-Describe a lesson or action in your language. Example: "Design and build a small EV3 gate that opens when a hand approaches. My students are beginners. Choose the mechanism and deliver an .io."
+[Setup](#setup) · [Choose a task](#choose-a-task) · [Joint replacements](#joint-replacements) · [Files](#files) · [Verification](#verification)
 
-The agent turns a teaching idea into an observable experiment, checks the mechanism and inventory, then follows the shared build and review rules. Delegate routine choices in one sentence. Spare parts and final selection still need explicit approval.
+## Setup
 
-Ask for a design questionnaire if you need help. The [design brief](_bmad/templates/design-brief.md) is optional. To create it locally run `node tools/init.cjs drawbridge --design`. Existing briefs are preserved.
+1. Clone the repository and open its root, including the hidden `.agents` folder. For another assistant, start with [AGENTS.md](AGENTS.md).
+2. Use Windows, PowerShell, Node.js 20+ and tar.exe. No npm install is needed. Use Studio 2.0 for visual checks and instruction export.
+3. For an existing model, start with its ID or file path. For a new guide, run `node tools/init.cjs crane` in the terminal. Put the PDF or ordered images in `instruction-input/crane/` and fill in `brief.md`.
 
-## Start here
+## Choose a task
 
-1. Extract the complete folder, including .agents. Open it as the project root in Codex. Read AGENTS.md if using a different assistant.
-2. Use Windows with Node.js 20+, PowerShell and tar.exe. Install Studio 2.0 for visual checks and export. No npm packages are needed. Run these commands from the root.
+| I want to... | Send this in chat | Result |
+|---|---|---|
+| Find a better connector | `substitute frog-bot front legs` | Joint diagnosis and kit alternatives |
+| Check the whole model for unsuitable parts | `substitute scorpion` | Grouped findings and stock limits |
+| Count parts from a guide | `parts crane` | Demand, shortages and unknowns |
+| Check instruction pages | `review crane p10-14` | Read-only findings |
+| Add a new feature | `remix scorpion detachable sensor` | Upgrade ideas |
+| Design from a lesson | `design a gate for beginners to learn about sensors` | Concept and student activity |
+| Build from instructions | `build crane` | Trial based on the guide |
+| Edit a specific version | `fix crane v2 arrow p12` | New working copy |
+| Check or continue work | `status crane` or `resume crane` | Progress or next task |
 
-       node --test tests/workflow.test.cjs
-       node tools/init.cjs crane
+For a new idea, ask for a questionnaire or use the optional [design brief](_bmad/templates/design-brief.md). Run `node tools/init.cjs drawbridge --design` to create it without replacing an existing brief. Ask for an **.io build** when you want a working file.
 
-3. Fill instruction-input/crane/brief.md and add ordered source images or PDF. Ask for "parts crane" to inspect demand. Ask for "build crane" to proceed. Approve only the specific extra pieces available.
-4. Review _bmad-output/crane/builder-review.md and the trial. Only explicitly select a final revision after inspecting the result.
+## Joint replacements
 
-## Requests
+> The two front legs on frog-bot feel stiff. Check whether the pins are suitable. Keep the same motion and use only one 45544 kit. Show alternatives before editing.
 
-| Request | Result |
+```mermaid
+flowchart TD
+    A[Locate the joint and its copies] --> B{Placement error?}
+    B -->|Yes| C[Explain how to restore the original fit]
+    B -->|No| D[Compare connector profiles and movement]
+    B -->|Unknown| E[Identify the missing evidence]
+    D --> F[Check combined demand across the whole model]
+    F --> G[Report viable options or the limiting constraint]
+    G --> H{Specific change authorized?}
+    H -->|Yes| I[Create a separate trial and retest]
+    H -->|No| J[Stop after advice]
+```
+
+The [substitution skill](.agents/skills/ev3-substitute/SKILL.md) reports the problem location, part IDs, quantities removed and added, remaining stock, fit uncertainty and a test. A guide page or close-up helps locate a joint. Confirming remaining stock requires the complete model inventory.
+
+**Example stock check** using illustrative quantities for one connector type
+
+| Option | Currently used | Added | Kit total | Result |
+|---|---:|---:|---:|---|
+| One joint | 5 | 1 | 6 | Fits inventory |
+| Both mirrored joints | 5 | 2 | 6 | Short by 1 |
+
+A stock match still needs a mechanical check. If you choose a proposal, say **"Apply option A to both legs in a new trial. Keep the original."** Use [remix](.agents/skills/ev3-remix/SKILL.md) when you want a different mechanism or function.
+
+## Files
+
+| Path | Purpose |
 |---|---|
-| parts crane | Inventory only |
-| review crane p10-14 | Read-only review |
-| fix crane v2 arrow p12 | Branch from v2 and edit |
-| status crane | Progress only |
-| resume crane | Continue verified work |
-| final crane v3 | Explicit release request, removes tracked drafts after verification |
+| `instruction-input/<id>/` | Brief, guide and images |
+| `_bmad-output/<id>/` | Status, inventory, QA and builder review |
+| `_bmad-output/<id>/work/` | New model trials |
+| `models/<id>/revisions/` | Working copies of an existing model |
+| `models/<id>/<id>.io` | Selected final model |
 
-## Team use
+## Verification
 
-Use a separate extraction per contributor. Assign one editor per model. See [team practice](_bmad/project-context.md), [workflow](_bmad/workflows/build.md), [quality gates](_bmad/quality-gates.md) and [version rules](tools/versions.md). The shared starter excludes model files, source documents, approvals, working reports and revision history. Transfer work in progress separately. Keep an independent archive if recovery after finalization matters.
+- Review the parts table. `acp` approves only the current unambiguous spare list for this model. Approve design changes separately.
+- Inspect the trial and `builder-review.md`. Geometry must pass before Instruction Maker. Below 40% remaining context, page work is deferred. Request model-only scope explicitly if needed.
+- **Final selection removes tracked drafts after verification.** Keep an independent archive if needed. Use `final crane v3` only after choosing that revision. See [versions](tools/versions.md) and [release checks](_bmad/definition-of-done.md).
 
-## Maintenance
+### Local checks
 
-Run tests after changing rules or tools. Run node tools/package.cjs to create a new timestamped starter ZIP. Review shared skills, knowledge and templates for private details before distribution. The package includes the [LEGO reference PDF](.agents/skills/ev3-qa/references/45544.pdf). Check distribution permissions before sharing third-party assets. Use [change control](_bmad/workflows/change.md) and [release criteria](_bmad/definition-of-done.md).
+Run from the project root in PowerShell.
 
-For new EV3 Large Motors follow _bmad/knowledge/large-motor.md. Use one independent case-and-hub submodel per motor and count it once.
+```powershell
+node --test tests/workflow.test.cjs
+node tools/demo.cjs
+node tools/geometry.cjs models/scorpion/scorpion.io
+```
 
-Geometry QA must pass before Instruction Maker. Below 40% remaining context, focus on the trial model and defer pages. If budget telemetry is unavailable, request model-only mode explicitly.
+The demo checks four steps and the arc ratio of a temporary five-part arm. The read-only geometry scan checks references, transforms, duplicate poses and a specific 6587/32271 fit. Verify remaining collisions, motion, pages and export in Studio. Physical load and friction need hands-on tests.
 
-## Local self-check
+### Team and maintenance
 
-Run `node tools/demo.cjs` on Windows with Node.js and tar.exe. It creates a temporary five-part rotating arm fixture, compares four saved steps against the plan and checks the expected arc ratio. Run `node --test tests/workflow.test.cjs` for regression tests.
+Use one working copy per contributor and one editor per model. Follow [team practice](_bmad/project-context.md), [build workflow](_bmad/workflows/build.md), [change control](_bmad/workflows/change.md) and [quality gates](_bmad/quality-gates.md). For new large motors use one independent [case-and-hub submodel](_bmad/knowledge/large-motor.md) per motor and count it once.
 
-Use `node tools/geometry.cjs <file.io>` for read-only screening of assembly references, transforms, duplicate poses and a specific 6587/32271 fit. Follow the [release checks](_bmad/definition-of-done.md) for Studio inspection and evidence. The demo cannot establish physical fit or instruction readability.
+Run tests after changes. The optional starter package excludes models, source documents, approvals, working reports and revision history. Review shared files and distribution permissions for the [45544 inventory](.agents/skills/ev3-qa/references/45544.pdf) and third-party assets before sharing.

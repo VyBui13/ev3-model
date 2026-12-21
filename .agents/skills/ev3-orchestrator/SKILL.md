@@ -9,4 +9,4 @@ If a gate fails, continue independent checks and route only affected work back. 
 
 Before Instruction Maker apply ev3-budget. Defer pages below 40% remaining or while any part has unresolved interference, invalid alignment or unverified clearance. Record geometry evidence against the current file hash in qa.md.
 
-Route original ideas through ev3-design. Apply _bmad/definition-of-done.md before promotion. Never infer model-only selection from a budget deferral.
+Route function-preserving joint substitutions through ev3-substitute. Route intentional changes to an existing design through ev3-remix. Route original ideas through ev3-design. Apply _bmad/definition-of-done.md before promotion. Never infer model-only selection from a budget deferral.

@@ -9,6 +9,8 @@ For prompt drafting return one copyable request in the user's language. Do not e
 
 - parts ID -> analyst and parts table only.
 - review ID [vN] [pN-M] -> scoped QA and handoff. Include instruction rules for page checks. No model edits.
+- substitute ID [vN] [joint or symptom] -> ev3-substitute. Compare kit replacements without editing.
+- remix ID [goal] -> ev3-remix. Suggest upgrades only unless implementation is requested.
 - fix ID [vN] <change> -> versioned edit, relevant specialist, QA and handoff.
 - design <idea> -> ev3-design. Accept a teaching goal alone. For a form request show the optional questions.
 - build ID -> use ev3-design for original briefs and ev3-orchestrator for builds. Preserve supplied instructions for conversions.

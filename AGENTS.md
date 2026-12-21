@@ -1,5 +1,9 @@
 # EV3
 
+Use ev3-substitute for joint diagnosis and function-preserving part alternatives within one 45544 kit. Give advice only unless a specific change is authorized.
+
+Use ev3-remix for intentional upgrades or variants based on an existing guide or .io. Keep suggestions read-only. Preserve the baseline and verify approved changes.
+
 For original models from descriptions or teaching goals use ev3-design and _bmad/workflows/build.md. Apply ev3-education for lessons and ev3-mechanics for feasibility and saved geometry. A design brief and authored step plan replace the conversion source. For faithful reproductions use the conversion route below.
 
 Write project files in concise English. Reply in the user's language. Use lowercase hyphenated IDs. Sources: instruction-input/<id>/. Reports: _bmad-output/<id>/ (trials in work/). Verified model: models/<id>/<id>.io.

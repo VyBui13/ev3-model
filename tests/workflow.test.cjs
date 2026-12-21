@@ -17,7 +17,7 @@ function workspace(t){
 test('skill headers and workflow resources',()=>{
   const folder=path.join(root,'.agents/skills')
   const skills=fs.readdirSync(folder).filter(n=>n.startsWith('ev3-'))
-  assert.ok(skills.length>=18 && skills.includes('ev3-education') && skills.includes('ev3-mechanics') && skills.includes('ev3-budget') && skills.includes('ev3-design'))
+  assert.ok(skills.length>=20 && skills.includes('ev3-substitute') && skills.includes('ev3-remix') && skills.includes('ev3-education') && skills.includes('ev3-mechanics') && skills.includes('ev3-budget') && skills.includes('ev3-design'))
   for(const name of skills){
     const lines=fs.readFileSync(path.join(folder,name,'SKILL.md'),'utf8').split(/\r?\n/)
     assert.deepEqual([lines[0],lines[1],lines[3]],['---','name: '+name,'---'])
@@ -167,4 +167,33 @@ test('saved plan rejects step drift and invalidates review after a requirement c
   assert.throws(()=>gate(...args),/ENOENT|Stale/)
   gate(...args,true)
   assert.throws(()=>gate(...args),/Missing check/)
+})
+
+test('remix checks revised demand and preserves baseline evidence',t=>{
+  const dir=workspace(t)
+  const {run}=require('../tools/demo.cjs')(dir)
+  const read=n=>fs.readFileSync(path.join(run,n),'utf8')
+  const original=read('source.csv'), report=read('parts.md')
+  fs.writeFileSync(path.join(run,'approved.csv'),original+'5,main,5,part,4539880,0 0 200,flat,R2\n')
+  execFileSync(process.execPath,[path.join(dir,'.agents/skills/ev3-parts/scripts/parts.cjs'),run,'approved.csv'])
+  assert.match(read('parts-approved.md'),/4539880.*\| 2 \| 3 \|/)
+  assert.equal(read('source.csv'),original)
+  assert.equal(read('parts.md'),report)
+})
+
+test('joint substitutions share kit stock across mirrored instances',()=>{
+  const row={kind:'part',element:'123',source:'fixture',scope:'main',step:'1'}
+  const stock=[{element:'123',kit:6,name:'test connector',color:'black',evidence:'fixture'}]
+  const baseline=Array(5).fill(row)
+  const demand=n=>compare([...baseline,...Array(n).fill(row)],stock)[0]
+  assert.equal(demand(1).left,0)
+  assert.equal(demand(2).left,1)
+  assert.equal(compare([row],[])[0].left,null)
+})
+test('joint substitution is discoverable and README file links resolve',()=>{
+  for(const file of ['AGENTS.md','.agents/skills/ev3-prompt/SKILL.md','.agents/skills/ev3-orchestrator/SKILL.md']){
+    assert.match(fs.readFileSync(path.join(root,file),'utf8'),/ev3-substitute/)
+  }
+  const readme=fs.readFileSync(path.join(root,'README.md'),'utf8')
+  for(const [,target] of readme.matchAll(/\]\(([^#)]+)\)/g))assert.ok(fs.existsSync(path.join(root,target)),target)
 })
