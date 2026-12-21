@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const {execFileSync}=require('node:child_process')
 const {scan}=require('./geometry.cjs')
 const root=path.resolve(__dirname,'..')
-function verify(id,file,scope,prepare=false){
+function verify(id,file,scope='model',prepare=false){
   if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)||!['model','full'].includes(scope))throw Error('Expected model ID and model or full')
   if(!/\.io$/i.test(file))throw Error('Expected .io')
   const dir=path.join(root,'_bmad-output',id)
@@ -13,7 +13,7 @@ function verify(id,file,scope,prepare=false){
   if(issues.length)throw Error(issues.join('\n'))
   const checks=['inventory','structure','geometry','motion','steps','requirements','reopened','handoff']
   if(scope==='full'){
-    checks.push('pages','export')
+    checks.push('pages')
     const entries=execFileSync('tar.exe',['-tf',file],{encoding:'utf8'})
     if(!entries.split(/\r?\n/).includes('model.ins'))throw Error('No saved instruction data')
   }

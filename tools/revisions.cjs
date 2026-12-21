@@ -1,7 +1,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const crypto = require('node:crypto')
-const [action,id,version,approval,scope='full'] = process.argv.slice(2)
+const [action,id,version,approval,scope='model'] = process.argv.slice(2)
 function check(ok,msg){ if(!ok) throw Error(msg) }
 check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id || ''),'Invalid model ID')
 const root = path.resolve(__dirname,'..')
@@ -30,6 +30,42 @@ const file = n => {
 function save(){
   fs.writeFileSync(log+'.tmp',JSON.stringify(state,null,2),{flag:'wx'})
   fs.renameSync(log+'.tmp',log)
+}
+function plan(){
+  const pending=state.pending.map(version=>({version,sha256:hash(file(version))}))
+  const details={id,canonical:base,previous:state.base,pending}
+  const token=crypto.createHash('sha256').update(JSON.stringify(details)).digest('hex')
+  return {...details,token}
+}
+function clean(expected,snapshots){
+  for(const [v,digest] of snapshots){
+    const p=file(v)
+    check(hash(main)===expected && hash(p)===digest,'Changed file retained')
+    fs.unlinkSync(p)
+    check(!fs.existsSync(p),'Draft still present')
+    state.pending=state.pending.filter(n=>n!==v)
+    save()
+  }
+  check(hash(main)===expected && !state.pending.length,'Incomplete cleanup')
+}
+if(action==='audit'){
+  console.log(JSON.stringify(plan()))
+  process.exit(0)
+}
+if(action==='cleanup'){
+  const review=plan()
+  check(approval==='--keep-current' && version===review.token,'Explicit cleanup and current audit token required')
+  check(review.pending.length>0,'No pending drafts')
+  const entries=require('node:child_process').execFileSync('tar.exe',['-tf',main],{encoding:'utf8'})
+  check(entries.split(/\r?\n/).includes('model.ldr'),'Missing canonical model.ldr')
+  check(hash(main)===base,'Canonical changed during cleanup')
+  state.cleanups??=[]
+  state.cleanups.push({...review,date:new Date().toISOString()})
+  state.base=base
+  save()
+  clean(base,review.pending.map(p=>[p.version,p.sha256]))
+  console.log(JSON.stringify(plan()))
+  process.exit(0)
 }
 check(state.base===base,'Canonical file changed. Preserve all copies and reconcile first.')
 if(action==='copy'){
@@ -60,12 +96,7 @@ if(action==='copy'){
   check(hash(main)===chosen,'Promotion verification failed')
   state.finals.push({version:n,scope,previous:base,sha256:chosen,date:new Date().toISOString()})
   state.base=chosen
-  state.pending=[]
   save()
-  for(const [v,digest] of snapshots){
-    const p=file(v)
-    check(hash(main)===chosen && hash(p)===digest,'Changed file retained')
-    fs.unlinkSync(p)
-  }
+  clean(chosen,snapshots)
   console.log(main,chosen)
-}else throw Error('Use copy or final')
+}else throw Error('Use audit, copy, final or cleanup')

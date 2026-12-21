@@ -1,7 +1,7 @@
 const fs=require('node:fs'), path=require('node:path')
 const {execFileSync}=require('node:child_process')
 const cwd=path.resolve(__dirname,'..')
-const paths=['tools/demo.cjs','tools/geometry.cjs','tools/gate.cjs','assets/ev3/EV3 Motor - Rotor Test.ldr','tools/motor.cjs','AGENTS.md','README.md','CHANGELOG.md','instruction-input/_template/brief.md','tests/workflow.test.cjs','tools/init.cjs','tools/context.cjs','tools/revisions.cjs','tools/versions.md','tools/package.cjs']
+const paths=['tools/mode.cjs','tools/demo.cjs','tools/geometry.cjs','tools/gate.cjs','assets/ev3/EV3 Motor - Rotor Test.ldr','tools/motor.cjs','AGENTS.md','README.md','CHANGELOG.md','instruction-input/_template/brief.md','tests/workflow.test.cjs','tools/init.cjs','tools/context.cjs','tools/revisions.cjs','tools/versions.md','tools/package.cjs']
 function walk(dir){
   for(const item of fs.readdirSync(path.join(cwd,dir),{withFileTypes:true})){
     const name=dir+'/'+item.name
